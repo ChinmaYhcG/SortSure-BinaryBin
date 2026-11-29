@@ -1,0 +1,295 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "666a7a9d-8e40-4507-9a74-1656334bbdc8")
+	(paper "A3")
+	(title_block
+		(title "SortSure — Power and Control")
+		(date "2026-11-27")
+		(company "BinaryBin")
+	)
+	(lib_symbols)
+	(sheet
+		(at 73.66 17.78)
+		(size 45.72 119.38)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "05eb06db-0a33-4b54-834a-55338bea93d9")
+		(property "Sheetname" "MCU_Pi"
+			(at 73.66 17.0684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "MCU_Pi.kicad_sch"
+			(at 73.66 137.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sortsure_final"
+				(path "/666a7a9d-8e40-4507-9a74-1656334bbdc8"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 201.93 17.78)
+		(size 48.26 119.38)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1288b1dc-fa09-4f7c-afec-a01d6d56bdee")
+		(property "Sheetname" "Servo_Interlock"
+			(at 201.93 17.0684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Servo_Interlock.kicad_sch"
+			(at 201.93 137.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sortsure_final"
+				(path "/666a7a9d-8e40-4507-9a74-1656334bbdc8"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 135.89 17.78)
+		(size 48.26 119.38)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "230b499f-8923-456c-bca2-ba6d890d0163")
+		(property "Sheetname" "Stepper"
+			(at 135.89 17.0684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Stepper.kicad_sch"
+			(at 135.89 137.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sortsure_final"
+				(path "/666a7a9d-8e40-4507-9a74-1656334bbdc8"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 267.97 17.78)
+		(size 46.99 119.38)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "70a3d933-7017-4415-a54f-53d6e12d8e0e")
+		(property "Sheetname" "Sensors"
+			(at 267.97 17.0684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Sensors.kicad_sch"
+			(at 267.97 137.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sortsure_final"
+				(path "/666a7a9d-8e40-4507-9a74-1656334bbdc8"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 330.2 17.78)
+		(size 48.26 119.38)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ca1a236b-7aac-4705-af4b-5d0eb53c3bd9")
+		(property "Sheetname" "Lighting"
+			(at 330.2 17.0684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Lighting.kicad_sch"
+			(at 330.2 137.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sortsure_final"
+				(path "/666a7a9d-8e40-4507-9a74-1656334bbdc8"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 16.51 17.78)
+		(size 44.45 119.38)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fd834827-62b0-4766-abb9-4b1f90104108")
+		(property "Sheetname" "Power"
+			(at 16.51 17.0684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power.kicad_sch"
+			(at 16.51 137.7446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sortsure_final"
+				(path "/666a7a9d-8e40-4507-9a74-1656334bbdc8"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

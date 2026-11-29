@@ -1,0 +1,34 @@
+ERC report (2026-11-29T22:22:10, Encoding UTF8)
+Report includes: Warnings
+
+***** Sheet /
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(5600 mils, 1900 mils): Global Label '+12V_STEPPER_FUSED'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(5600 mils, 2500 mils): Global Label '+12V_LED_FUSED'
+
+***** Sheet /Power/
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(5600 mils, 1900 mils): Global Label '+12V_STEPPER_FUSED'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(5600 mils, 2500 mils): Global Label '+12V_LED_FUSED'
+
+***** Sheet /MCU_Pi/
+
+***** Sheet /Stepper/
+
+***** Sheet /Servo_Interlock/
+
+***** Sheet /Sensors/
+
+***** Sheet /Lighting/
+
+ ** ERC messages: 4  Errors 0  Warnings 4
+
+ ** Ignored checks:
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
