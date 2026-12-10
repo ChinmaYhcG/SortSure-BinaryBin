@@ -31,4 +31,65 @@ Preparing to unpack .../git-man_1%3a2.47.3-0+deb13u1_all.deb ...
 7[33;0f[42m[30mProgress: [ 23%][49m[39m [███████▊                          ] 8Unpacking git-man (1:2.47.3-0+deb13u1) ...
 7[33;0f[42m[30mProgress: [ 31%][49m[39m [██████████▍                       ] 8Selecting previously unselected package git.
 Preparing to unpack .../git_1%3a2.47.3-0+deb13u1_arm64.deb ...
-7[33;0f[42m[30mProgress: [ 38%][49m[39m [█████████████                     
+7[33;0f[42m[30mProgress: [ 38%][49m[39m [█████████████                     ] 8Unpacking git (1:2.47.3-0+deb13u1) ...
+7[33;0f[42m[30mProgress: [ 46%][49m[39m [███████████████▋                  ] 8Setting up liberror-perl (0.17030-1) ...
+7[33;0f[42m[30mProgress: [ 54%][49m[39m [██████████████████▎               ] 87[33;0f[42m[30mProgress: [ 62%][49m[39m [████████████████████▉             ] 8Setting up git-man (1:2.47.3-0+deb13u1) ...
+7[33;0f[42m[30mProgress: [ 69%][49m[39m [███████████████████████▌          ] 87[33;0f[42m[30mProgress: [ 77%][49m[39m [██████████████████████████▏       ] 8Setting up git (1:2.47.3-0+deb13u1) ...
+7[33;0f[42m[30mProgress: [ 85%][49m[39m [████████████████████████████▊     ] 87[33;0f[42m[30mProgress: [ 92%][49m[39m [███████████████████████████████▍  ] 8Processing triggers for man-db (2.13.1-1) ...
+
+7[0;33r8[1A[J[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mgit config --global [27m[7mu[27m[7mser.name "Chinmay H C"[27m[A]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m git config --global user.name "Chinmay H C"
+[?2004l[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mgit config --global [27m[7mu[27m[7mser.email "<your email>"[27m[A]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m git config --global user.email "<your email>"[C[C[1P"[1P"[1P"[1P"[1P"[1P"[1P"[1P"[1P"[1P"[1P"[1P"c"h"i"n"h"c"2"6"0"6"@"g"m"a"i"l"."c"o"m"[C
+[?2004l[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mcd ~ && rm -rf ~/sor[27m[7mt[27m[7msure_repo[27m[A]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m cd ~ && rm -rf ~/sortsure_repo
+[?2004l[?2004h]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m [7mmkdir -p ~/sortsure_repo/pi && cd [27m[7m~[27m[7m/sortsure_repo && git init[27m[Amkdir -p ~/sortsure_repo/pi && cd ~/sortsure_repo && git init
+[?2004l[33mhint: Using 'master' as the name for the initial branch. This default branch name[m
+[33mhint: is subject to change. To configure the initial branch name to use in all[m
+[33mhint: of your new repositories, which will suppress this warning, call:[m
+[33mhint:[m
+[33mhint: 	git config --global init.defaultBranch <name>[m
+[33mhint:[m
+[33mhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and[m
+[33mhint: 'development'. The just-created branch can be renamed via this command:[m
+[33mhint:[m
+[33mhint: 	git branch -m <name>[m
+Initialized empty Git repository in /home/sortsure/sortsure_repo/.git/
+[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mcp ~/collect.py ~/pi[27m[7m_[27m[7mvision.py ~/loopback.py ~/echo.py ~/diag.py ~/sortsure_[27m[7mr[27m[7mepo/pi/[27m[A[A]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m cp ~/collect.py ~/pi_vision.py ~/loopback.py ~/echo.py ~/diag.py ~/sortsure_repo/pi/
+[?2004l[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mcp -r ~/sortsure_log[27m[7ms[27m[7m ~/sortsure_repo/logs[27m[A]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m cp -r ~/sortsure_logs ~/sortsure_repo/logs
+[?2004l[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mgit add . && git com[27m[7mm[27m[7mit -m "Phase 1-4: Pi scripts, UART test logs, config di[27m[7mf[27m[7mfs, capture manifest"[27m[A[A]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m git add . && git commit -m "Phase 1-4: Pi scripts, UART test logs, config diffs, capture manifest"
+[?2004l[master (root-commit) 12c2c64] Phase 1-4: Pi scripts, UART test logs, config diffs, capture manifest
+ 18 files changed, 1467 insertions(+)
+ create mode 100644 logs/phase1_4_evidence/apt_installs.txt
+ create mode 100644 logs/phase1_4_evidence/bash_history_until_20261210.txt
+ create mode 100644 logs/phase1_4_evidence/camera_lock_31cm.json
+ create mode 100644 logs/phase1_4_evidence/cmdline_changes.diff
+ create mode 100755 logs/phase1_4_evidence/cmdline_now.txt
+ create mode 100644 logs/phase1_4_evidence/config_changes.diff
+ create mode 100755 logs/phase1_4_evidence/config_now.txt
+ create mode 100644 logs/phase1_4_evidence/manifest.csv
+ create mode 100644 logs/phase1_4_evidence/system_state.txt
+ create mode 100644 logs/phase2_echo.txt
+ create mode 100644 logs/phase2_loopback.txt
+ create mode 100644 logs/session_20261210.txt
+ create mode 100644 logs/session_20261210_clean.txt
+ create mode 100644 pi/collect.py
+ create mode 100644 pi/diag.py
+ create mode 100644 pi/echo.py
+ create mode 100644 pi/loopback.py
+ create mode 100644 pi/pi_vision.py
+[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mgit log --oneline[27mgit log --oneline
+[?2004l[?1h=[33m12c2c64[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Phase 1-4: Pi scripts, UART tes[m [33m[m[33m[m[1;36m[m[33m[m[1;32m[m[33m[mt logs, config diffs, capture manifest[m
+[K[?1l>[?2004h]0;sortsure@SortSure: ~/sortsure_repo[01;32msortsure@SortSure[00m:[01;34m~/sortsure_repo $[00m [7mcd ~[27mcd ~
+[?2004l[?2004h]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m [7mpython3 collect.py drop WET-01_31c[27m[7mm[27m[7m_20261209_215540_000.jpg WET-01_31cm_20261209_215544_00[27m[7m1[27m[7m.jpg WET-01_31cm_20261209_215548_002.jpg WET-01_31cm_20[27m[7m2[27m[7m61209_215552_003.jpg WET-01_31cm_20261209_215556_004.jp[27m[7mg[27m[7m WET-01_31cm_20261209_215601_005.jpg WET-01_31cm_202612[27m[7m0[27m[7m9_215605_006.jpg WET-01_31cm_20261209_215609_007.jpg WE[27m[7mT[27m[7m-01_31cm_20261209_215613_008.jpg WET-01_31cm_20261209_2[27m[7m1[27m[7m5617_009.jpg[27m[A[A[A[A[A[A[A]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m python3 collect.py drop WET-01_31cm_20261209_215540_000.jpg WET-01_31cm_20261209_215544_001.jpg WET-01_31cm_20261209_215548_002.jpg WET-01_31cm_20261209_215552_003.jpg WET-01_31cm_20261209_215556_004.jpg WET-01_31cm_20261209_215601_005.jpg WET-01_31cm_20261209_215605_006.jpg WET-01_31cm_20261209_215609_007.jpg WET-01_31cm_20261209_215613_008.jpg WET-01_31cm_20261209_215617_009.jpg
+[?2004lremoved WET/WET-01_31cm_20261209_215540_000.jpg
+removed WET/WET-01_31cm_20261209_215544_001.jpg
+removed WET/WET-01_31cm_20261209_215548_002.jpg
+removed WET/WET-01_31cm_20261209_215552_003.jpg
+removed WET/WET-01_31cm_20261209_215556_004.jpg
+removed WET/WET-01_31cm_20261209_215601_005.jpg
+removed WET/WET-01_31cm_20261209_215605_006.jpg
+removed WET/WET-01_31cm_20261209_215609_007.jpg
+removed WET/WET-01_31cm_20261209_215613_008.jpg
+removed WET/WET-01_31cm_20261209_215617_009.jpg
+[?2004h]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m [7mpython3 collect.py drop WET-03_31c[27m[7mm[27m[7m_20261209_220116_009.jpg WET-02_31cm_20261209_215943_00[27m[7m5[27m[7m.jpg[27m[A[A]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m python3 collect.py drop WET-03_31cm_20261209_220116_009.jpg WET-02_31cm_20261209_215943_005.jpg
+[?2004lremoved WET/WET-02_31cm_20261209_215943_005.jpg
+removed WET/WET-03_31cm_20261209_220116_009.jpg
+[?2004h]0;sortsure@SortSure: ~
