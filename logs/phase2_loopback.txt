@@ -1,0 +1,2 @@
+2026-12-08 13:33:22 short: b'' | burst: 0 / 4096 MISMATCH | FAIL
+2026-12-08 13:40:23 short: b'SORTSURE-LOOPBACK-123\n' | burst: 4096 / 4096 bytes match | PASS

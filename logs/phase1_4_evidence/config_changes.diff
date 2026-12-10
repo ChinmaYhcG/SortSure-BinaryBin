@@ -1,0 +1,5 @@
+54a55,58
+> 
+> # SortSure: PL011 UART on GPIO14/15, Bluetooth off
+> enable_uart=1
+> dtoverlay=disable-bt
