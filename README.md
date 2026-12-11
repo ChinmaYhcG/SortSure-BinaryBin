@@ -50,11 +50,3 @@ and session recordings.
 - The original firmware and `pi_vision.py` were written in October and only simulated (Wokwi).
   Simulation is not hardware evidence.
 
-## AI assistance disclosure
-
-Parts of this repository were drafted with an AI assistant (Claude, by Anthropic) and then run,
-tested and reviewed by the team: the Pi scripts in `pi/` (including `collect.py`, `train.py`,
-`timing/`, `test_pv.py` and the changes to `pi_vision.py`), the test sketches in `firmware/`,
-the documents in `docs/` (including the diagrams) and this README. All test results quoted here
-come from runs on our own hardware; the raw logs are in the `pi-evidence` branch.
-The vision model uses MobileNetV2 with ImageNet pretrained weights (Keras).
