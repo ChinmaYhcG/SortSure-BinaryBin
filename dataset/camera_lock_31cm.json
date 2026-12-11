@@ -1,0 +1,13 @@
+{
+  "dist_cm": 31,
+  "light": "PIPELINE-TEST side view, not for training",
+  "LensPosition": 2.5337836742401123,
+  "ExposureTime": 47039,
+  "AnalogueGain": 2.0,
+  "ColourGains": [
+    1.7694584131240845,
+    2.495903491973877
+  ],
+  "af_ok": false,
+  "time": "2026-12-09 21:52:19"
+}

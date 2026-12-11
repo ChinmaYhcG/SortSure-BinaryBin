@@ -4359,7 +4359,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ea68c57-73a9-47ca-933d-2120ba57d167")
+			(uuid "0ea68c57-73a9-47ca-933d-2120ba57d168")
 		)
 		(instances
 			(project "sortsure_final"

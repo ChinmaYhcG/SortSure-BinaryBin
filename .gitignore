@@ -3,3 +3,11 @@
 fp-info-cache
 _autosave-*
 .history/
+
+# added 11 Dec
+.venv*/
+models/
+*.tflite
+__pycache__/
+log/
+install.log

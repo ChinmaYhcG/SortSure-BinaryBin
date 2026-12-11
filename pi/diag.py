@@ -1,0 +1,10 @@
+import serial, time
+s = serial.Serial('/dev/serial0', 115200, timeout=1)
+time.sleep(0.2); s.reset_input_buffer()
+s.write(b'ABCDEFGH'); s.flush(); time.sleep(0.3)
+print('1 no-newline  (expect b\'\'):            ', s.read(100))
+s.reset_input_buffer()
+s.write(b'HELLO\n'); s.flush(); time.sleep(0.3)
+print('2 with newline (expect ECHO,HELLO):      ', s.read(100))
+s.reset_input_buffer(); time.sleep(2)
+print('3 idle 2 s    (expect b\'\'):            ', s.read(500))
