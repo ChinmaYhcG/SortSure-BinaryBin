@@ -2,7 +2,7 @@
 """SortSure - Raspberry Pi vision node.
 
 Two modes:
-  python3 pi_vision.py run --lock <json>   # serve the ESP32: answer REQ lines with RES,<CLASS>,<conf>
+  python3 pi_vision.py run --lock <json>   # serve the ESP32 with link protocol v1 (link.py next to this file)
   python3 pi_vision.py collect --label WET # build your dataset: press Enter to save an image to dataset/WET/
 
 Wiring (3.3 V logic both sides, COMMON GROUND between Pi and ESP32):
@@ -22,11 +22,11 @@ e.g. a 2-class test model). Training MUST feed images the same way as predict():
 with PIL to the model input, float = pixel/255 (put any further scaling inside the model).
 
 SAFE DEFAULT: if the model is missing, the image is bad, or anything fails, the reply is
-RES,OTHER,0.00 and the item goes to residual. The Pi can never move an actuator.
+RES,<seq>,OTHER,0.00 and the item goes to residual. The Pi can never move an actuator.
+Heartbeat HB,READY is sent only with an open camera and a loaded model (see link.py).
 
-WARNING (11 Dec): the current ESP32 firmware still expects ORG/PET/CAN/PAP/OTH and sends an
-unknown class to DRY. Do NOT run this against that firmware for real sorting: update the
-firmware class names first (Phase 3 protocol work).
+WARNING (11 Dec): this speaks link protocol v1. The old SortSure_esp32.ino (unframed REQ/RES,
+classes ORG/PET/CAN/PAP/OTH) does NOT understand it. Test with firmware/link_test first.
 """
 import argparse
 import csv
@@ -144,51 +144,84 @@ class Classifier:
         return self.labels[k], float(y[k])
 
 
-def parse_req(line):
-    parts = dict(p.split("=", 1) for p in line.split(",")[1:] if "=" in p)
-    return float(parts.get("mass_g", 0)), int(parts.get("metal", 0)), float(parts.get("height_mm", 0))
 
 
-def run(lock_file=None, min_conf=0.0):
+def classify_one(cam, clf, min_conf):
+    """Photo -> (cls, conf, img_name, brightness, sharpness). Never raises: any failure -> OTHER 0.00."""
+    cls, conf, img_name, bright, sharp = RESIDUAL, 0.0, "", 0.0, 0.0
+    try:
+        if cam is None:
+            raise RuntimeError("no camera")
+        rgb = grab(cam)
+        ok, bright, sharp = quality(rgb)
+        stamp = time.strftime("%Y%m%d_%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
+        img_name = f"{stamp}.jpg"
+        Image.fromarray(rgb).save(os.path.join(LOG_DIR, img_name), quality=90)   # keep for validation
+        if not ok:
+            print(f"bad image (brightness={bright:.0f} sharpness={sharp:.0f}) -> {RESIDUAL}", flush=True)
+        elif clf.ready:
+            cls, conf = clf.predict(rgb)
+            if conf < min_conf:                             # optional Pi-side floor; 0 = off (ESP32 policy decides)
+                print(f"low confidence {cls} {conf:.2f} < {min_conf} -> {RESIDUAL}", flush=True)
+                cls = RESIDUAL
+    except Exception as e:                                  # any failure -> residual
+        print(f"error: {e}", flush=True)
+        cls, conf = RESIDUAL, 0.0
+    return cls, conf, img_name, bright, sharp
+
+
+def run(lock_file=None, min_conf=0.0, port=PORT):
+    """Serve the ESP32 with link protocol v1 (see link.py): framed lines, seq, heartbeat."""
+    from link import Link, parse_req, res_body
     os.makedirs(LOG_DIR, exist_ok=True)
-    cam = open_camera(lock_file)
+    try:
+        cam = open_camera(lock_file)
+    except Exception as e:
+        print(f"CAMERA NOT AVAILABLE ({e}); heartbeat will say NOCAM", flush=True)
+        cam = None
     clf = Classifier()
-    ser = serial.Serial(PORT, BAUD, timeout=1)
+    ser = serial.Serial(port, BAUD, timeout=0.2)
+    link = Link(ser)
+    link.state = "NOCAM" if cam is None else ("READY" if clf.ready else "NOMODEL")
+    link.start()
     log_path = os.path.join(LOG_DIR, "decisions.csv")
     new = not os.path.exists(log_path)
     logf = open(log_path, "a", newline="")
     log = csv.writer(logf)
     if new:
-        log.writerow(["time", "mass_g", "metal", "height_mm", "brightness", "sharpness", "class", "conf", "image"])
-    print("vision node ready", flush=True)
+        log.writerow(["time", "seq", "mass_g", "metal", "height_mm", "brightness", "sharpness", "class", "conf", "image", "ms"])
+    print(f"vision node ready, heartbeat {link.state}", flush=True)
 
     while True:
-        line = ser.readline().decode(errors="ignore").strip()
-        if not line.startswith("REQ,"):
-            continue                                        # DASH lines etc: forward to dashboard here if wanted
-        cls, conf, img_name, bright, sharp = RESIDUAL, 0.0, "", 0.0, 0.0
-        mass = metal = height = 0
+        link.tick()
+        reqs = [b for b in link.read_bodies() if b.startswith("REQ,")]   # DASH and others ignored
+        if not reqs:
+            continue
+        for old in reqs[:-1]:                               # several queued: only the newest is still wanted
+            try:
+                link.send(res_body(int(old.split(",")[1]), RESIDUAL, 0.0))
+            except (ValueError, IndexError):
+                pass
+            link.stale_reqs += 1
+            print(f"stale request answered OTHER: {old}", flush=True)
+        body = reqs[-1]
+        t0 = time.monotonic()
         try:
-            mass, metal, height = parse_req(line)
-            rgb = grab(cam)
-            ok, bright, sharp = quality(rgb)
-            stamp = time.strftime("%Y%m%d_%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
-            img_name = f"{stamp}.jpg"
-            Image.fromarray(rgb).save(os.path.join(LOG_DIR, img_name), quality=90)   # keep for validation
-            if not ok:
-                print(f"bad image (brightness={bright:.0f} sharpness={sharp:.0f}) -> {RESIDUAL}", flush=True)
-            elif clf.ready:
-                cls, conf = clf.predict(rgb)
-                if conf < min_conf:                         # optional Pi-side floor; 0 = off (ESP32 policy decides)
-                    print(f"low confidence {cls} {conf:.2f} < {min_conf} -> {RESIDUAL}", flush=True)
-                    cls = RESIDUAL
-        except Exception as e:                              # any failure -> residual
-            print(f"error: {e}", flush=True)
-            cls, conf = RESIDUAL, 0.0
-        ser.write(f"RES,{cls},{conf:.2f}\n".encode())
-        log.writerow([time.strftime("%H:%M:%S"), mass, metal, height, f"{bright:.0f}", f"{sharp:.0f}", cls, f"{conf:.2f}", img_name])
+            seq, mass, metal, height = parse_req(body)
+        except (ValueError, IndexError) as e:
+            print(f"malformed request ({e}): {body}", flush=True)
+            try:
+                link.send(res_body(int(body.split(",")[1]), RESIDUAL, 0.0))   # seq readable: still answer
+            except (ValueError, IndexError):
+                pass                                        # no seq: ESP32 times out -> residual
+            continue
+        cls, conf, img_name, bright, sharp = classify_one(cam, clf, min_conf)
+        link.send(res_body(seq, cls, conf))
+        ms = (time.monotonic() - t0) * 1000
+        log.writerow([time.strftime("%H:%M:%S"), seq, mass, metal, height, f"{bright:.0f}", f"{sharp:.0f}", cls, f"{conf:.2f}", img_name, f"{ms:.0f}"])
         logf.flush()
-        print(f"{line} -> {cls} {conf:.2f}", flush=True)
+        print(f"REQ {seq} (mass {mass:g} g, metal {metal}, height {height:g} mm) -> {cls} {conf:.2f} in {ms:.0f} ms"
+              f" | bad frames {link.bad_frames}, stale {link.stale_reqs}", flush=True)
 
 
 def collect(label):
@@ -217,13 +250,14 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="mode", required=True)
     r = sub.add_parser("run")
     r.add_argument("--lock", help="camera_lock_<N>cm.json from collect.py calibrate (same as the dataset)")
+    r.add_argument("--port", default=PORT, help="serial port (default /dev/serial0)")
     r.add_argument("--min-conf", type=float, default=0.0,
                    help="answer OTHER below this confidence (default 0 = off; ESP32 thresholds decide)")
     c = sub.add_parser("collect")
     c.add_argument("--label", required=True)
     a = ap.parse_args()
     if a.mode == "run":
-        run(a.lock, a.min_conf)
+        run(a.lock, a.min_conf, a.port)
     else:
         print("NOTE: use collect.py for the dataset (item ids + locked camera). This mode is kept for reference.")
         collect(a.label)

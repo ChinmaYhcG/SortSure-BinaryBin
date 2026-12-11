@@ -1,0 +1,67 @@
+Script started on 2026-12-11 20:08:21+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="64" LINES="39"]
+[?2004h]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m [7msource ~/sortsure_venv/bin/activate[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csource ~/sortsure_venv/bin/activate
+[?2004l[?2004h(sortsure_venv) ]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m [7mcd ~/smoke && sha256sum pi[27m[7m_[27m[7mvision.py link.py[27m[A(sortsure_venv) ]0;sortsure@SortSure: ~[01;32msortsure@SortSure[00m:[01;34m~ $[00m cd ~/smoke && sha256sum pi_vision.py link.py
+[?2004l74642ca914ba72859ce4171c2b07985dcabea64ba2195a6aa46ca0341b7ea8ce  pi_vision.py
+5aae285ea2194310848032709f2c62638216d399f865038390ea905d04dcc413  link.py
+[?2004h(sortsure_venv) ]0;sortsure@SortSure: ~/smoke[01;32msortsure@SortSure[00m:[01;34m~/smoke $[00m [7mpython pi_vision.py [27m[7mr[27m[7mun[27m[A(sortsure_venv) ]0;sortsure@SortSure: ~/smoke[01;32msortsure@SortSure[00m:[01;34m~/smoke $[00m python pi_vision.py run
+[?2004l[0:07:08.348077671] [1276] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.8.0+rpt20261104
+[0:07:08.483219967] [1281] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1144 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:07:08.615335528] [1281] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:184 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx708.json
+[0:07:08.622745512] [1281] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx708@1a' for pipeline handler rpi/vc4
+[0:07:08.622813790] [1281] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:445 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx708@1a to Unicam device /dev/media0 and ISP device /dev/media1
+[0:07:08.630886262] [1276] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1216 [0mconfiguring streams: (0) 640x480-RGB888/sRGB (1) 1536x864-SBGGR10_CSI2P/RAW
+[0:07:08.631347674] [1281] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:620 [0mSensor: /base/soc/i2c0mux/i2c@1/imx708@1a - Selected sensor format: 1536x864-SBGGR10_1X10/RAW - Selected unicam format: 1536x864-pBAA/RAW
+WARNING: no --lock file; camera on AUTO settings, which will not match the dataset
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+note: model cannot output ['DRY', 'METAL', 'OTHER']
+model loaded, classes=['WET', 'EMPTY']
+vision node ready, heartbeat READY
+REQ 1 (mass 120 g, metal 0, height 85 mm) -> WET 0.91 in 341 ms | bad frames 0, stale 0
+REQ 2 (mass 120 g, metal 1, height 85 mm) -> WET 0.86 in 236 ms | bad frames 0, stale 0
+^CTraceback (most recent call last):
+  File [35m"/home/sortsure/smoke/pi_vision.py"[0m, line [35m260[0m, in [35m<module>[0m
+    [31mrun[0m[1;31m(a.lock, a.min_conf, a.port)[0m
+    [31m~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/home/sortsure/smoke/pi_vision.py"[0m, line [35m197[0m, in [35mrun[0m
+    reqs = [b for b in [31mlink.read_bodies[0m[1;31m()[0m if b.startswith("REQ,")]   # DASH and others ignored
+                       [31m~~~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/home/sortsure/smoke/link.py"[0m, line [35m121[0m, in [35mread_bodies[0m
+    chunk = self.ser.read(max(1, getattr(self.ser, "in_waiting", 0) or 1))
+  File [35m"/usr/lib/python3/dist-packages/serial/serialposix.py"[0m, line [35m565[0m, in [35mread[0m
+    ready, _, _ = [31mselect.select[0m[1;31m([self.fd, self.pipe_abort_read_r], [], [], timeout.time_left())[0m
+                  [31m~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mKeyboardInterrupt[0m
+
+[?2004h(sortsure_venv) ]0;sortsure@SortSure: ~/smoke[01;32msortsure@SortSure[00m:[01;34m~/smoke $[00m [7mpython pi_vision.py [27m[7mr[27m[7mun[27m[A(sortsure_venv) ]0;sortsure@SortSure: ~/smoke[01;32msortsure@SortSure[00m:[01;34m~/smoke $[00m python pi_vision.py run
+[?2004l[0:10:17.198769295] [1288] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:340 [0mlibcamera v0.8.0+rpt20261104
+[0:10:17.301058797] [1291] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1144 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:10:17.325371302] [1291] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:184 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx708.json
+[0:10:17.331649473] [1291] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:223 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx708@1a' for pipeline handler rpi/vc4
+[0:10:17.331715694] [1291] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:445 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx708@1a to Unicam device /dev/media0 and ISP device /dev/media1
+[0:10:17.339781696] [1288] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1216 [0mconfiguring streams: (0) 640x480-RGB888/sRGB (1) 1536x864-SBGGR10_CSI2P/RAW
+[0:10:17.340278172] [1291] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:620 [0mSensor: /base/soc/i2c0mux/i2c@1/imx708@1a - Selected sensor format: 1536x864-SBGGR10_1X10/RAW - Selected unicam format: 1536x864-pBAA/RAW
+WARNING: no --lock file; camera on AUTO settings, which will not match the dataset
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+note: model cannot output ['DRY', 'METAL', 'OTHER']
+model loaded, classes=['WET', 'EMPTY']
+vision node ready, heartbeat READY
+REQ 4 (mass 120 g, metal 0, height 85 mm) -> WET 0.87 in 225 ms | bad frames 0, stale 0
+exit
+^CTraceback (most recent call last):
+  File [35m"/home/sortsure/smoke/pi_vision.py"[0m, line [35m260[0m, in [35m<module>[0m
+    [31mrun[0m[1;31m(a.lock, a.min_conf, a.port)[0m
+    [31m~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/home/sortsure/smoke/pi_vision.py"[0m, line [35m197[0m, in [35mrun[0m
+    reqs = [b for b in [31mlink.read_bodies[0m[1;31m()[0m if b.startswith("REQ,")]   # DASH and others ignored
+                       [31m~~~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/home/sortsure/smoke/link.py"[0m, line [35m121[0m, in [35mread_bodies[0m
+    chunk = self.ser.read(max(1, getattr(self.ser, "in_waiting", 0) or 1))
+  File [35m"/usr/lib/python3/dist-packages/serial/serialposix.py"[0m, line [35m565[0m, in [35mread[0m
+    ready, _, _ = [31mselect.select[0m[1;31m([self.fd, self.pipe_abort_read_r], [], [], timeout.time_left())[0m
+                  [31m~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mKeyboardInterrupt[0m
+
+[?2004h(sortsure_venv) ]0;sortsure@SortSure: ~/smoke[01;32msortsure@SortSure[00m:[01;34m~/smoke $[00m [7mexit[27mexit
+[?2004lexit
+
+Script done on 2026-12-11 20:13:13+05:30 [COMMAND_EXIT_CODE="130"]
